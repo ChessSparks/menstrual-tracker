@@ -1,5 +1,6 @@
 import './style.css';
 import wreathUrl from './images/flower-wreath.png';
+import { initBgScene, setBgPhaseColor } from './bgScene';
 
 /* ---------------------------------------------------------------- */
 /*  Types & storage                                                  */
@@ -336,6 +337,7 @@ function renderRing(info: CycleInfo) {
 
   document.documentElement.style.setProperty('--phase-color', PHASE_COLOR[phase]);
   wheelCenter.setAttribute('data-phase', phase);
+  setBgPhaseColor(PHASE_COLOR[phase]);
 }
 
 /* ---------------------------------------------------------------- */
@@ -696,4 +698,5 @@ function showToast(msg: string) {
   toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
 }
 
+initBgScene(document.getElementById('bgCanvas') as HTMLCanvasElement, PHASE_COLOR[computeCycleInfo().phase]);
 refreshAll();
