@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KATKA · cycle tracker</title>
+</head>
+<body>
+
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span class="brand-name">KATKA</span>
+    </div>
+    <button class="icon-btn" id="settingsBtn" title="Settings" aria-label="Settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 13.5a1.9 1.9 0 0 0 .38 2.1l.07.07a2.3 2.3 0 1 1-3.25 3.25l-.07-.07a1.9 1.9 0 0 0-2.1-.38 1.9 1.9 0 0 0-1.15 1.74V20.6a2.3 2.3 0 0 1-4.6 0v-.1a1.9 1.9 0 0 0-1.24-1.74 1.9 1.9 0 0 0-2.1.38l-.07.07A2.3 2.3 0 1 1 2.01 15.9l.07-.07a1.9 1.9 0 0 0 .38-2.1 1.9 1.9 0 0 0-1.74-1.15H.5a2.3 2.3 0 0 1 0-4.6h.1A1.9 1.9 0 0 0 2.34 6.7a1.9 1.9 0 0 0-.38-2.1l-.07-.07A2.3 2.3 0 1 1 5.14 1.28l.07.07a1.9 1.9 0 0 0 2.1.38h.1A1.9 1.9 0 0 0 8.56.99V.9a2.3 2.3 0 0 1 4.6 0v.1a1.9 1.9 0 0 0 1.15 1.74 1.9 1.9 0 0 0 2.1-.38l.07-.07a2.3 2.3 0 1 1 3.25 3.25l-.07.07a1.9 1.9 0 0 0-.38 2.1v.1c.27.78.97 1.32 1.8 1.32h.1a2.3 2.3 0 0 1 0 4.6h-.1c-.83 0-1.53.45-1.8 1.24Z" opacity="0"/></svg>
+    </button>
+  </header>
+
+  <main class="content">
+
+    <section class="wheel-section">
+      <div class="wheel-wrap" id="wheelWrap">
+        <svg class="ring-svg" id="ringSvg" viewBox="0 0 300 300">
+          <circle class="ring-track" cx="150" cy="150" r="130"></circle>
+          <circle class="ring-seg" id="segPeriod" cx="150" cy="150" r="130" transform="rotate(-90 150 150)"></circle>
+          <circle class="ring-seg" id="segFollicular" cx="150" cy="150" r="130" transform="rotate(-90 150 150)"></circle>
+          <circle class="ring-seg" id="segFertile" cx="150" cy="150" r="130" transform="rotate(-90 150 150)"></circle>
+          <circle class="ring-seg" id="segOvulation" cx="150" cy="150" r="130" transform="rotate(-90 150 150)"></circle>
+          <circle class="ring-seg" id="segLuteal" cx="150" cy="150" r="130" transform="rotate(-90 150 150)"></circle>
+          <g id="symptomDots"></g>
+          <circle class="today-marker" id="todayMarker" r="6"></circle>
+          <circle class="selected-marker" id="selectedMarker" r="9"></circle>
+        </svg>
+
+        <div class="wheel-center" id="wheelCenter" data-phase="none" role="button" tabindex="0" aria-label="Tap to log period for selected day">
+          <img class="wreath" id="wreathImg" alt="" aria-hidden="true">
+          <img class="center-photo" id="centerPhoto" alt="">
+          <div class="photo-scrim" id="photoScrim"></div>
+          <div class="center-text">
+            <div class="center-phase" id="centerPhase">Loading…</div>
+            <div class="center-day" id="centerDay">–</div>
+            <div class="center-sub" id="centerSub">–</div>
+          </div>
+        </div>
+
+        <button class="photo-edit-btn" id="photoEditBtn" aria-label="Change profile photo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.5" r="3.4"/></svg>
+        </button>
+        <input type="file" id="photoInput" accept="image/*" hidden>
+      </div>
+
+      <div class="month-nav">
+        <button class="nav-arrow" id="prevDay" aria-label="Previous day">‹</button>
+        <button class="date-jump" id="dateJumpBtn" aria-label="Jump to a date">
+          <div class="month-label" id="dayLabel">Today</div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+        </button>
+        <button class="nav-arrow" id="nextDay" aria-label="Next day">›</button>
+        <input type="date" id="dateInput" class="date-input-hidden" aria-hidden="true" tabindex="-1">
+      </div>
+      <div class="tap-hint">Tap the circle to log a period day · tap the date to jump anywhere</div>
+    </section>
+
+    <section class="log-actions">
+      <button class="log-btn period" id="logPeriodBtn">
+        <span class="log-icon">🩸</span>
+        <span id="periodBtnLabel">Log Period</span>
+      </button>
+      <button class="log-btn symptom" id="logSymptomBtn">
+        <span class="log-icon">✎</span>
+        <span>Log Symptoms</span>
+      </button>
+    </section>
+
+    <section class="info-cards">
+      <div class="info-card">
+        <div class="info-label">Cycle length</div>
+        <div class="info-value" id="cycleLenValue">28 days</div>
+      </div>
+      <div class="info-card">
+        <div class="info-label">Period length</div>
+        <div class="info-value" id="periodLenValue">5 days</div>
+      </div>
+    </section>
+
+    <section class="predictions-section">
+      <div class="prediction-row" id="predPeriod">
+        <span class="pred-dot pred-dot-period"></span>
+        <div class="pred-main">
+          <div class="pred-label">Next menstruation</div>
+          <div class="pred-value" id="predPeriodValue">–</div>
+        </div>
+        <button class="info-btn" id="periodInfoBtn" aria-label="About your period">i</button>
+      </div>
+      <div class="prediction-row" id="predFertile">
+        <span class="pred-dot pred-dot-fertile"></span>
+        <div class="pred-main">
+          <div class="pred-label">Fertile window</div>
+          <div class="pred-value" id="predFertileValue">–</div>
+        </div>
+      </div>
+      <div class="prediction-row" id="predOvulation">
+        <span class="pred-dot pred-dot-ovulation"></span>
+        <div class="pred-main">
+          <div class="pred-label">Ovulation day</div>
+          <div class="pred-value" id="predOvulationValue">–</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="history-section">
+      <div class="section-header">
+        <h2>History</h2>
+        <span class="section-sub" id="historyCount">0 logs</span>
+      </div>
+      <div class="history-list" id="historyList"></div>
+    </section>
+
+  </main>
+
+</div>
+
+<!-- Symptom Modal -->
+<div class="modal-overlay" id="symptomModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>How are you feeling?</h3>
+      <button class="modal-close" id="closeSymptomModal">✕</button>
+    </div>
+    <div class="modal-date" id="symptomModalDate">Today</div>
+
+    <div class="symptom-group">
+      <div class="group-title">Flow</div>
+      <div class="chip-row" id="flowChips">
+        <button class="chip" data-value="spotting">Spotting</button>
+        <button class="chip" data-value="light">Light</button>
+        <button class="chip" data-value="medium">Medium</button>
+        <button class="chip" data-value="heavy">Heavy</button>
+      </div>
+    </div>
+
+    <div class="symptom-group">
+      <div class="group-title">Mood</div>
+      <div class="chip-row" id="moodChips">
+        <button class="chip" data-value="happy">😊 Happy</button>
+        <button class="chip" data-value="calm">😌 Calm</button>
+        <button class="chip" data-value="sensitive">🥺 Sensitive</button>
+        <button class="chip" data-value="sad">😢 Sad</button>
+        <button class="chip" data-value="irritated">😠 Irritated</button>
+        <button class="chip" data-value="anxious">😰 Anxious</button>
+      </div>
+    </div>
+
+    <div class="symptom-group">
+      <div class="group-title">Symptoms</div>
+      <div class="chip-row" id="symptomChips">
+        <button class="chip" data-value="cramps">Cramps</button>
+        <button class="chip" data-value="headache">Headache</button>
+        <button class="chip" data-value="bloating">Bloating</button>
+        <button class="chip" data-value="fatigue">Fatigue</button>
+        <button class="chip" data-value="acne">Acne</button>
+        <button class="chip" data-value="backache">Backache</button>
+        <button class="chip" data-value="tender">Tender breasts</button>
+        <button class="chip" data-value="cravings">Cravings</button>
+        <button class="chip" data-value="nausea">Nausea</button>
+        <button class="chip" data-value="insomnia">Insomnia</button>
+      </div>
+    </div>
+
+    <button class="save-btn" id="saveSymptomBtn">Save</button>
+  </div>
+</div>
+
+<!-- Period Info Modal -->
+<div class="modal-overlay" id="periodInfoModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>About your period</h3>
+      <button class="modal-close" id="closePeriodInfoModal">✕</button>
+    </div>
+    <div class="modal-date">Based on your logged cycles</div>
+
+    <div class="info-stat-row">
+      <div class="info-stat">
+        <div class="info-stat-label">Next menstruation</div>
+        <div class="info-stat-value" id="infoNextPeriod">–</div>
+      </div>
+      <div class="info-stat">
+        <div class="info-stat-label">Average length</div>
+        <div class="info-stat-value" id="infoAvgLength">–</div>
+      </div>
+    </div>
+
+    <div class="symptom-group">
+      <div class="group-title">Moods often felt during your period</div>
+      <div class="chip-row" id="periodMoodTally"></div>
+    </div>
+
+    <div class="symptom-group">
+      <div class="group-title">Symptoms often felt during your period</div>
+      <div class="chip-row" id="periodSymptomTally"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Settings Modal -->
+<div class="modal-overlay" id="settingsModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Settings</h3>
+      <button class="modal-close" id="closeSettingsModal">✕</button>
+    </div>
+
+    <div class="setting-row">
+      <label>Average cycle length</label>
+      <div class="stepper">
+        <button class="step-btn" id="cycleLenMinus">−</button>
+        <span id="cycleLenDisplay">28</span>
+        <button class="step-btn" id="cycleLenPlus">+</button>
+      </div>
+    </div>
+
+    <div class="setting-row">
+      <label>Average period length</label>
+      <div class="stepper">
+        <button class="step-btn" id="periodLenMinus">−</button>
+        <span id="periodLenDisplay">5</span>
+        <button class="step-btn" id="periodLenPlus">+</button>
+      </div>
+    </div>
+
+    <button class="save-btn" id="saveSettingsBtn">Save settings</button>
+
+    <button class="danger-btn" id="removePhotoBtn" style="display:none">Remove profile photo</button>
+    <button class="danger-btn" id="clearDataBtn">Erase all local data</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
